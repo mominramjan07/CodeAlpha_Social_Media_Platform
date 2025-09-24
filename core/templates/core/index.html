@@ -1,0 +1,136 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block content %}
+<style>//* ========================= */
+/* Post Feed Styling */
+/* ========================= */
+
+/* Container spacing */
+.container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+/* Post Card */
+.card {
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+    background-color: #fff;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+/* Author info */
+.d-flex.align-items-center img.avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.d-flex.align-items-center div {
+    margin-left: 10px;
+}
+
+/* Post Image */
+.card img.img-fluid {
+    border-radius: 8px;
+    max-height: 400px;
+    object-fit: cover;
+}
+
+/* Buttons */
+.btn-outline-primary, .btn-outline-secondary {
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 0.875rem;
+    transition: all 0.3s;
+}
+
+.btn-outline-primary:hover {
+    background-color: #6c63ff;
+    color: #fff;
+    border-color: #6c63ff;
+}
+
+.btn-outline-secondary:hover {
+    background-color: #adb5bd;
+    color: #fff;
+    border-color: #adb5bd;
+}
+
+/* Like & Comment container spacing */
+.card div button, .card div a {
+    margin-right: 8px;
+}
+
+/* Form card styling */
+.card form {
+    display: flex;
+    flex-direction: column;
+}
+
+.card form button {
+    align-self: flex-start;
+    margin-top: 10px;
+}
+
+/* Alerts */
+.alert {
+    border-radius: 12px;
+    font-weight: 500;
+}
+
+</style>
+<div class="row">
+  <div class="col-md-4">
+    {% if user.is_authenticated %}
+      <div class="card mb-3">
+        <div class="card-body">
+          <h5>Create Post</h5>
+          <form method="post" action="{% url 'core:create_post' %}" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button class="btn btn-primary" type="submit">Post</button>
+          </form>
+        </div>
+      </div>
+    {% else %}
+      <div class="alert alert-info">Please <a href="{% url 'core:login' %}">login</a> to post.</div>
+    {% endif %}
+  </div>
+  <div class="col-md-8">
+    {% for post in posts %}
+      <div class="card mb-3">
+        <div class="card-body">
+          <div class="d-flex align-items-center mb-2">
+            <img src="{% if post.author.avatar %}{{ post.author.avatar.url }}{% else %}{% static 'core/images/default-avatar.png' %}{% endif %}" class="avatar me-2">
+            <div>
+              <strong>{{ post.author.user.username }}</strong><br>
+              <small class="text-muted">{{ post.created_at }}</small>
+            </div>
+          </div>
+          {% if post.image %}<img src="{{ post.image.url }}" class="img-fluid mb-2">{% endif %}
+          <p>{{ post.caption }}</p>
+          <div>
+            <button class="btn btn-sm btn-outline-primary like-btn" data-post-id="{{ post.id }}">
+              Like (<span class="likes-count">{{ post.likes_count }}</span>)
+            </button>
+            <a href="{% url 'core:post_detail' post.id %}" class="btn btn-sm btn-outline-secondary">
+              Comments ({{ post.comments.count }})
+            </a>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <div class="alert alert-secondary">No posts yet.</div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

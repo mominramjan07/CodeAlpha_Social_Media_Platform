@@ -1,0 +1,145 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Modern Social</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'core/css/index.css' %}">
+    <link rel="stylesheet" href="{% static 'core/css/profile.css' %}">
+    <link rel="stylesheet" href="{% static 'core/css/postd.css' %}">
+
+    <style>
+      body {
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+          background-color: #f0f2f5;
+          color: #333;
+      }
+
+      /* Navbar */
+      .navbar {
+          background: linear-gradient(90deg, #6c63ff, #00bfff);
+          box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+          border-radius: 0 0 15px 15px;
+          padding: 10px 20px;
+          transition: all 0.3s;
+      }
+      .navbar-brand {
+          font-weight: bold;
+          font-size: 1.7rem;
+          color: #fff !important;
+          letter-spacing: 1px;
+      }
+      .nav-link {
+          font-weight: 500;
+          color: #e0e0e0 !important;
+          margin-right: 15px;
+          transition: all 0.3s;
+      }
+      .nav-link:hover {
+          color: #fff !important;
+          transform: scale(1.1);
+      }
+
+      /* Card */
+      .card {
+          border-radius: 12px;
+          box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+          transition: transform 0.2s, box-shadow 0.2s;
+      }
+      .card:hover {
+          transform: translateY(-5px);
+          box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+      }
+
+      /* Buttons */
+      .btn-primary {
+          background: linear-gradient(135deg, #6c63ff, #00bfff);
+          border: none;
+          transition: all 0.3s;
+      }
+      .btn-primary:hover {
+          background: linear-gradient(135deg, #00bfff, #6c63ff);
+          transform: translateY(-2px);
+          box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      }
+      .btn-outline-primary {
+          border-color: #6c63ff;
+          color: #6c63ff;
+          transition: all 0.3s;
+      }
+      .btn-outline-primary:hover {
+          background-color: #6c63ff;
+          color: #fff;
+          border-color: #6c63ff;
+      }
+      .btn-success {
+          background-color: #28a745;
+          border: none;
+          transition: transform 0.2s;
+      }
+      .btn-success:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      }
+
+      /* Avatar */
+      .avatar, .avatar-lg {
+          border-radius: 50%;
+          object-fit: cover;
+          border: 3px solid #fff;
+          box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+      }
+      .avatar-lg { width: 120px; height: 120px; transition: transform 0.3s; }
+      .avatar-lg:hover { transform: scale(1.1); }
+
+      /* Post Buttons */
+      .post-actions button {
+          margin-right: 10px;
+      }
+
+      /* Comments */
+      #comments div {
+          padding: 5px 0;
+          border-bottom: 1px solid #eee;
+      }
+
+      /* Follow Button */
+      #follow-btn {
+          width: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="{% url 'core:index' %}">MOMIN's Media</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            {% if user.is_authenticated %}
+              <li class="nav-item"><a class="nav-link" href="{% url 'core:profile' user.username %}">{{ user.username }}</a></li>
+              <li class="nav-item"><a class="nav-link" href="{% url 'core:logout' %}">Logout</a></li>
+            {% else %}
+              <li class="nav-item"><a class="nav-link" href="{% url 'core:login' %}">Login</a></li>
+              <li class="nav-item"><a class="nav-link" href="{% url 'core:register' %}">Register</a></li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-4">
+      {% block content %}{% endblock %}
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'core/js/main.js' %}"></script>
+  </body>
+</html>
