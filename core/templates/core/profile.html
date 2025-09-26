@@ -1,0 +1,46 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="row justify-content-center mt-4">
+  <!-- Profile Sidebar -->
+  <div class="col-md-4">
+    <div class="profile-card text-center mb-3">
+      <img src="{% if profile.avatar %}{{ profile.avatar.url }}{% else %}{% static 'core/images/default-avatar.png' %}{% endif %}" 
+           class="rounded-circle mb-3 profile-avatar">
+      <h5 class="card-title">{{ profile.user.username }}</h5>
+      <p class="card-text">{{ profile.bio }}</p>
+
+      <p>Followers: <span id="followers-count">{{ profile.followers.count }}</span></p>
+
+      {% if user.is_authenticated %}
+        {% if user.username != profile.user.username %}
+          <button id="follow-btn" class="btn btn-outline-primary follow-btn" data-username="{{ profile.user.username }}">
+            {% if is_following %}Unfollow{% else %}Follow{% endif %}
+          </button>
+        {% else %}
+          <a href="{% url 'core:edit_profile' %}" class="btn btn-primary follow-btn">Edit Profile</a>
+        {% endif %}
+      {% endif %}
+    </div>
+  </div>
+
+  <!-- Posts Section -->
+  <div class="col-md-8 posts-section">
+    <h5>Posts</h5>
+    {% for post in posts %}
+      <div class="card mb-3 post-card">
+        <div class="card-body">
+          {% if post.image %}
+            <img src="{{ post.image.url }}" class="img-fluid mb-2">
+          {% endif %}
+          <p>{{ post.caption }}</p>
+        </div>
+      </div>
+    {% empty %}
+      <p>No posts yet.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

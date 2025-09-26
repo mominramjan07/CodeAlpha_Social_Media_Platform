@@ -1,0 +1,5 @@
+/* styles */
+.avatar { width:40px; height:40px; border-radius:50%; object-fit:cover; }
+.avatar-lg { width:120px; height:120px; border-radius:50%; object-fit:cover; }
+body { background:#f4f6f8; }
+.card { box-shadow: 0 2px 6px  ; }
